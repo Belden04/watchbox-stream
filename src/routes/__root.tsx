@@ -1,3 +1,4 @@
+import { TrailerPlayer } from "@/components/sportflix/TrailerPlayer";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -138,6 +139,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <Splash />
+        <TrailerPlayer />
         <div className="relative min-h-screen bg-background text-foreground">
           {/* Cinematic backdrop — film reel + spotlight ambience */}
           <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(1200px_600px_at_10%_-10%,rgba(30,91,255,0.22),transparent_60%),radial-gradient(900px_500px_at_90%_10%,rgba(232,29,29,0.18),transparent_60%),linear-gradient(180deg,#050505,#0a0a0a)]" />

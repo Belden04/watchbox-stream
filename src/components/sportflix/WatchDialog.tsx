@@ -328,7 +328,7 @@ export function WatchDialog({ open, onClose, title, videoUrl, poster, contentTyp
             <button
               onClick={() => openTrailer(activeTitle, active.year, active.series_title)}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-[11px] font-bold text-white transition hover:border-[#ff0000] hover:bg-[#ff0000]/15"
-              title="Watch the trailer on YouTube"
+              title="Watch the trailer"
             >
               <Youtube className="size-3.5 text-[#ff3b3b]" /> Trailer
             </button>
@@ -378,6 +378,9 @@ export function WatchDialog({ open, onClose, title, videoUrl, poster, contentTyp
           onTouchStart={nudgeUI}
         >
           <div className="relative w-full max-w-[1500px] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_40px_120px_-30px_rgba(30,91,255,0.45)]">
+            <div className="pointer-events-none absolute bottom-16 right-4 z-20 select-none font-display text-sm font-black tracking-tight text-white/70 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] md:bottom-20 md:right-6 md:text-base">
+              WatchBox<span className="text-[#1e5bff]">7</span>
+            </div>
             {activeVideoUrl ? (
               <video
                 ref={videoRef}

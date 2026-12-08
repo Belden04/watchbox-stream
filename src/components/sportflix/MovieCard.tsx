@@ -59,6 +59,11 @@ export function MovieCard({ movie, progress, inWatchlist, onWatchlistChange }: P
 
           {/* Bottom gradient + title overlay on poster */}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent px-2.5 pb-2 pt-8">
+            {movie.parts && movie.parts.length > 1 && (
+              <span className="mb-1 inline-block rounded-sm bg-white/90 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-black">
+                {movie.parts.length} parts · {movie.parts[0]?.part_label}–{movie.parts[movie.parts.length - 1]?.part_label}
+              </span>
+            )}
             <h3 className="line-clamp-2 font-display text-[13px] font-black leading-tight tracking-tight text-white">
               {movie.title}
             </h3>

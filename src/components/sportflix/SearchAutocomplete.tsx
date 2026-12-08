@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search, Building2, Film, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { mapMovieRow, type Movie } from "@/lib/sportflix-data";
+import { groupMovieParts, mapMovieRow, type Movie } from "@/lib/sportflix-data";
 
 const db = supabase as any;
 
@@ -22,7 +22,7 @@ export function SearchAutocomplete({ compact = false }: { compact?: boolean }) {
   // Load full library once (small) — we filter client-side for instant feel.
   useEffect(() => {
     db.from("movies").select("*").then(({ data }: { data: any[] | null }) => {
-      setMovies((data ?? []).map(mapMovieRow));
+      setMovies(groupMovieParts((data ?? []).map(mapMovieRow)));
     });
   }, []);
 

@@ -131,6 +131,7 @@ export type Database = {
           is_translated: boolean
           is_trending: boolean
           language: string | null
+          part_label: string | null
           poster_url: string
           production_company: string | null
           rating: number | null
@@ -141,6 +142,7 @@ export type Database = {
           translator: string | null
           video_url: string | null
           year: number | null
+          youtube_url: string | null
         }
         ComputedFields: never
         Insert: {
@@ -155,6 +157,7 @@ export type Database = {
           is_translated?: boolean
           is_trending?: boolean
           language?: string | null
+          part_label?: string | null
           poster_url: string
           production_company?: string | null
           rating?: number | null
@@ -165,6 +168,7 @@ export type Database = {
           translator?: string | null
           video_url?: string | null
           year?: number | null
+          youtube_url?: string | null
         }
         Update: {
           country?: string | null
@@ -178,6 +182,7 @@ export type Database = {
           is_translated?: boolean
           is_trending?: boolean
           language?: string | null
+          part_label?: string | null
           poster_url?: string
           production_company?: string | null
           rating?: number | null
@@ -188,6 +193,7 @@ export type Database = {
           translator?: string | null
           video_url?: string | null
           year?: number | null
+          youtube_url?: string | null
         }
         Relationships: []
       }

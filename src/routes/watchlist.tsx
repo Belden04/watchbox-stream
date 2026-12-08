@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Bookmark } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { mapMovieRow, mapHighlightRow, type Movie, type Highlight } from "@/lib/sportflix-data";
+import { groupMovieParts, mapMovieRow, mapHighlightRow, type Movie, type Highlight } from "@/lib/sportflix-data";
 import { MovieCard } from "@/components/sportflix/MovieCard";
 import { HighlightCard } from "@/components/sportflix/HighlightCard";
 
@@ -35,7 +35,7 @@ function WatchlistPage() {
       movieIds.length ? db.from("movies").select("*").in("id", movieIds) : Promise.resolve({ data: [] }),
       hlIds.length ? db.from("highlights").select("*").in("id", hlIds) : Promise.resolve({ data: [] }),
     ]);
-    setMovies((m ?? []).map(mapMovieRow));
+    setMovies(groupMovieParts((m ?? []).map(mapMovieRow)));
     setHighlights((h ?? []).map(mapHighlightRow));
     setBusy(false);
   };

@@ -17,7 +17,12 @@ export type Movie = {
   description: string;
   downloads: number;
   is_translated: boolean;
+  is_trending: boolean;
   video_url?: string | null;
+  youtube_url?: string | null;
+  part_label?: string | null;
+  /** All A/B/C parts when this card represents a grouped movie. */
+  parts?: Movie[];
   series_title?: string | null;
   season_number?: number | null;
   episode_number?: number | null;
@@ -68,11 +73,63 @@ export function mapMovieRow(m: any): Movie {
     description: m.description ?? "",
     downloads: m.downloads ?? 0,
     is_translated: !!m.is_translated,
+    is_trending: !!m.is_trending,
     video_url: m.video_url,
+    youtube_url: m.youtube_url ?? null,
+    part_label: m.part_label ?? null,
     series_title: m.series_title ?? null,
     season_number: m.season_number ?? null,
     episode_number: m.episode_number ?? null,
   };
+}
+
+/** A shared key for A/B/C uploads; ordinary movies and episodes are not grouped. */
+export function moviePartGroupKey(movie: Movie): string | null {
+  if (!movie.part_label?.trim()) return null;
+  const series = movie.series_title?.trim();
+  const title = movie.title
+    .replace(/\s*(?:[-–—:]\s*)?(?:part|pt\.?)\s*(?:[a-z]|\d+)\s*$/i, "")
+    .trim();
+  return (series || title).toLowerCase();
+}
+
+function comparePartLabels(a: Movie, b: Movie): number {
+  return (a.part_label ?? "").localeCompare(b.part_label ?? "", undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
+}
+
+/** Collapse Part A/B/C rows into one card while preserving every playable part. */
+export function groupMovieParts(movies: Movie[]): Movie[] {
+  const groups = new Map<string, Movie[]>();
+  for (const movie of movies) {
+    const key = moviePartGroupKey(movie);
+    if (!key) continue;
+    const parts = groups.get(key) ?? [];
+    parts.push(movie);
+    groups.set(key, parts);
+  }
+
+  const emitted = new Set<string>();
+  const result: Movie[] = [];
+  for (const movie of movies) {
+    const key = moviePartGroupKey(movie);
+    if (!key) {
+      result.push(movie);
+      continue;
+    }
+    if (emitted.has(key)) continue;
+    emitted.add(key);
+    const parts = [...(groups.get(key) ?? [movie])].sort(comparePartLabels);
+    const first = parts[0] ?? movie;
+    result.push({
+      ...first,
+      parts,
+      is_trending: parts.some((part) => part.is_trending),
+    });
+  }
+  return result;
 }
 
 /** Map a raw DB row → Highlight. */

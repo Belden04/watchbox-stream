@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Hero } from "@/components/sportflix/Hero";
 import { Rail } from "@/components/sportflix/Rail";
 import { MovieCard } from "@/components/sportflix/MovieCard";
-import { mapMovieRow, type Movie } from "@/lib/sportflix-data";
+import { groupMovieParts, mapMovieRow, type Movie } from "@/lib/sportflix-data";
 import { supabase } from "@/integrations/supabase/client";
 
 const db = supabase as any;
@@ -27,7 +27,7 @@ function Home() {
       .select("*")
       .order("created_at", { ascending: false })
       .then(({ data }: { data: any[] | null }) => {
-        setMovies((data ?? []).map(mapMovieRow));
+        setMovies(groupMovieParts((data ?? []).map(mapMovieRow)));
       });
   }, []);
 

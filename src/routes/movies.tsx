@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Search, Building2, X } from "lucide-react";
-import { CATEGORIES, mapMovieRow, type Movie } from "@/lib/sportflix-data";
+import { CATEGORIES, groupMovieParts, mapMovieRow, type Movie } from "@/lib/sportflix-data";
 import { MovieCard } from "@/components/sportflix/MovieCard";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -39,7 +39,7 @@ function MoviesPage() {
       .select("*")
       .order("created_at", { ascending: false })
       .then(({ data }: { data: any[] | null }) => {
-        setMovies((data ?? []).map(mapMovieRow));
+        setMovies(groupMovieParts((data ?? []).map(mapMovieRow)));
         setLoading(false);
       });
   }, []);
@@ -60,6 +60,7 @@ function MoviesPage() {
         m.language.toLowerCase().includes(ql) ||
         (m.production_company ?? "").toLowerCase().includes(ql) ||
         (m.translator ?? "").toLowerCase().includes(ql) ||
+        (m.parts ?? []).some((part) => `part ${part.part_label}`.toLowerCase().includes(ql)) ||
         String(m.year).includes(ql);
       const matchG = genre === "All" || m.genre.includes(genre);
       return matchQ && matchG;

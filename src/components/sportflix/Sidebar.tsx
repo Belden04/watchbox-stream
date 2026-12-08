@@ -138,7 +138,7 @@ export function Sidebar() {
           open ? "translate-x-0" : "-translate-x-full"
         }`}
         // Keep tab order out of the sidebar when it's closed
-        {...(!open ? { inert: "" as unknown as boolean } : {})}
+        inert={!open}
       >
         <div className="flex items-center justify-between px-5 py-5">
           <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">

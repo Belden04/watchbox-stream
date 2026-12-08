@@ -28,7 +28,8 @@ import {
   type ContentType,
 } from "@/lib/watchlist";
 import { supabase } from "@/integrations/supabase/client";
-import { mapMovieRow, type Movie } from "@/lib/sportflix-data";
+import { mapMovieRow, moviePartGroupKey, type Movie } from "@/lib/sportflix-data";
+import { extractYouTubeId, youTubeEmbedUrl } from "@/lib/youtube";
 import { WBMark } from "./WBMark";
 import { toast } from "sonner";
 
@@ -122,7 +123,11 @@ export function WatchDialog({ open, onClose, title, videoUrl, poster, contentTyp
     };
   }, [open]);
 
-  const activeVideoUrl = active.video_url as string | null | undefined;
+  const rawVideoUrl = active.video_url as string | null | undefined;
+  const youtubeSource = (active.youtube_url as string | null | undefined) ||
+    (rawVideoUrl && extractYouTubeId(rawVideoUrl) ? rawVideoUrl : null);
+  const youtubeEmbed = youtubeSource ? youTubeEmbedUrl(youtubeSource) : null;
+  const activeVideoUrl = youtubeEmbed ? null : rawVideoUrl;
   const activePoster = active.poster || active.thumbnail;
   const activeTitle = active.title as string;
   const activeId = active.id as string | undefined;
@@ -196,7 +201,11 @@ export function WatchDialog({ open, onClose, title, videoUrl, poster, contentTyp
       return n;
     };
     return pool
-      .filter((m) => m.id !== activeId)
+      .filter((m) => {
+        if (m.id === activeId) return false;
+        const group = moviePartGroupKey(active as Movie);
+        return !group || moviePartGroupKey(m) !== group;
+      })
       .map((m) => ({ m, s: score(m) }))
       .sort((a, b) => b.s - a.s)
       .map((x) => x.m);
@@ -212,6 +221,18 @@ export function WatchDialog({ open, onClose, title, videoUrl, poster, contentTyp
         if (sa !== sb) return sa - sb;
         return (a.episode_number ?? 0) - (b.episode_number ?? 0);
       });
+  }, [pool, active]);
+
+  const parts = useMemo(() => {
+    const group = moviePartGroupKey(active as Movie);
+    if (!group) return [] as Movie[];
+    const unique = new Map<string, Movie>();
+    [...((active.parts as Movie[] | undefined) ?? []), ...pool].forEach((part) => {
+      if (moviePartGroupKey(part) === group) unique.set(part.id, part);
+    });
+    return [...unique.values()].sort((a, b) =>
+      (a.part_label ?? "").localeCompare(b.part_label ?? "", undefined, { numeric: true, sensitivity: "base" }),
+    );
   }, [pool, active]);
 
   const handlePlayEvent = () => {
@@ -321,6 +342,7 @@ export function WatchDialog({ open, onClose, title, videoUrl, poster, contentTyp
                 {active.genre || "Now Playing"}
                 {active.season_number != null ? ` · S${active.season_number}` : ""}
                 {active.episode_number != null ? ` · E${active.episode_number}` : ""}
+                {active.part_label ? ` · Part ${active.part_label}` : ""}
               </p>
             </div>
           </div>
@@ -381,7 +403,18 @@ export function WatchDialog({ open, onClose, title, videoUrl, poster, contentTyp
             <div className="pointer-events-none absolute bottom-16 right-4 z-20 select-none font-display text-sm font-black tracking-tight text-white/70 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] md:bottom-20 md:right-6 md:text-base">
               WatchBox<span className="text-[#1e5bff]">7</span>
             </div>
-            {activeVideoUrl ? (
+            {youtubeEmbed ? (
+              <iframe
+                key={`${activeId}-youtube`}
+                src={youtubeEmbed}
+                title={`${activeTitle} — YouTube player`}
+                onLoad={handlePlayEvent}
+                className="aspect-video max-h-[calc(100vh-190px)] w-full bg-black"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            ) : activeVideoUrl ? (
               <video
                 ref={videoRef}
                 key={`${activeId}-${quality}`}
@@ -411,7 +444,7 @@ export function WatchDialog({ open, onClose, title, videoUrl, poster, contentTyp
               >
                 <div className="rounded-xl border border-white/10 bg-black/70 px-6 py-4 text-center backdrop-blur">
                   <p className="font-display text-sm font-black text-white">Preview</p>
-                  <p className="text-xs text-white/60">No video file uploaded yet for this title.</p>
+                  <p className="text-xs text-white/60">No playable video has been added for this title yet.</p>
                 </div>
               </div>
             )}
@@ -588,6 +621,32 @@ export function WatchDialog({ open, onClose, title, videoUrl, poster, contentTyp
             {active.is_translated && <span className="text-primary">Umusobanuzi</span>}
             <span className="ml-auto hidden text-white/25 md:inline">Space · play  |  ← → · seek  |  F · fullscreen</span>
           </div>
+
+          {parts.length > 1 && (
+            <div className="mx-auto mt-3 max-w-[1500px]">
+              <div className="mb-2 flex items-center gap-2">
+                <Layers className="size-3.5 text-primary" />
+                <h4 className="font-display text-[11px] font-black uppercase tracking-widest text-white">
+                  {active.series_title || active.title.replace(/\s*(?:[-–—:]\s*)?(?:part|pt\.?)\s*(?:[a-z]|\d+)\s*$/i, "")} · {parts.length} Parts
+                </h4>
+              </div>
+              <div className="scrollbar-hide flex gap-2 overflow-x-auto pb-1">
+                {parts.map((part) => (
+                  <button
+                    key={part.id}
+                    onClick={() => switchTo(part)}
+                    className={`shrink-0 rounded-lg border px-4 py-2 text-[11px] font-bold transition ${
+                      part.id === activeId
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-white/10 bg-white/5 text-white hover:border-primary/50"
+                    }`}
+                  >
+                    Part {part.part_label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {episodes.length > 0 && (
             <div className="mx-auto mt-3 max-w-[1500px]">

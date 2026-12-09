@@ -14,6 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
+      ad_campaigns: {
+        Row: {
+          channel: string
+          created_at: string
+          description: string
+          destination_url: string
+          id: string
+          image_url: string | null
+          is_active: boolean
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel?: string
+          created_at?: string
+          description?: string
+          destination_url: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          description?: string
+          destination_url?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ad_clicks: {
+        Row: {
+          campaign_id: string
+          created_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign_id: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          campaign_id?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ad_clicks_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "ad_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       comments: {
         Row: {
           body: string
@@ -128,6 +192,7 @@ export type Database = {
           episode_number: number | null
           genre: string | null
           id: string
+          is_rwandan: boolean
           is_translated: boolean
           is_trending: boolean
           language: string | null
@@ -154,6 +219,7 @@ export type Database = {
           episode_number?: number | null
           genre?: string | null
           id?: string
+          is_rwandan?: boolean
           is_translated?: boolean
           is_trending?: boolean
           language?: string | null
@@ -179,6 +245,7 @@ export type Database = {
           episode_number?: number | null
           genre?: string | null
           id?: string
+          is_rwandan?: boolean
           is_translated?: boolean
           is_trending?: boolean
           language?: string | null

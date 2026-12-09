@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdsRouteImport } from './routes/ads'
 import { Route as BioRouteImport } from './routes/bio'
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -19,6 +20,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as MoviesRouteImport } from './routes/movies'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RwandanMoviesRouteImport } from './routes/rwandan-movies'
 import { Route as SportsRouteImport } from './routes/sports'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
@@ -36,6 +38,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdsRoute = AdsRouteImport.update({
+  id: '/ads',
+  path: '/ads',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BioRoute = BioRouteImport.update({
@@ -73,6 +80,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RwandanMoviesRoute = RwandanMoviesRouteImport.update({
+  id: '/rwandan-movies',
+  path: '/rwandan-movies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SportsRoute = SportsRouteImport.update({
   id: '/sports',
   path: '/sports',
@@ -93,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/ads': typeof AdsRoute
   '/bio': typeof BioRoute
   '/categories': typeof CategoriesRoute
   '/contact': typeof ContactRoute
@@ -100,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/movies': typeof MoviesRoute
   '/premium': typeof PremiumRoute
   '/privacy': typeof PrivacyRoute
+  '/rwandan-movies': typeof RwandanMoviesRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
@@ -108,6 +122,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/ads': typeof AdsRoute
   '/bio': typeof BioRoute
   '/categories': typeof CategoriesRoute
   '/contact': typeof ContactRoute
@@ -115,6 +130,7 @@ export interface FileRoutesByTo {
   '/movies': typeof MoviesRoute
   '/premium': typeof PremiumRoute
   '/privacy': typeof PrivacyRoute
+  '/rwandan-movies': typeof RwandanMoviesRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
@@ -124,6 +140,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/ads': typeof AdsRoute
   '/bio': typeof BioRoute
   '/categories': typeof CategoriesRoute
   '/contact': typeof ContactRoute
@@ -131,6 +148,7 @@ export interface FileRoutesById {
   '/movies': typeof MoviesRoute
   '/premium': typeof PremiumRoute
   '/privacy': typeof PrivacyRoute
+  '/rwandan-movies': typeof RwandanMoviesRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
@@ -141,6 +159,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ads'
     | '/bio'
     | '/categories'
     | '/contact'
@@ -148,6 +167,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/premium'
     | '/privacy'
+    | '/rwandan-movies'
     | '/sports'
     | '/terms'
     | '/watchlist'
@@ -156,6 +176,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ads'
     | '/bio'
     | '/categories'
     | '/contact'
@@ -163,6 +184,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/premium'
     | '/privacy'
+    | '/rwandan-movies'
     | '/sports'
     | '/terms'
     | '/watchlist'
@@ -171,6 +193,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ads'
     | '/bio'
     | '/categories'
     | '/contact'
@@ -178,6 +201,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/premium'
     | '/privacy'
+    | '/rwandan-movies'
     | '/sports'
     | '/terms'
     | '/watchlist'
@@ -187,6 +211,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
+  AdsRoute: typeof AdsRoute
   BioRoute: typeof BioRoute
   CategoriesRoute: typeof CategoriesRoute
   ContactRoute: typeof ContactRoute
@@ -194,6 +219,7 @@ export interface RootRouteChildren {
   MoviesRoute: typeof MoviesRoute
   PremiumRoute: typeof PremiumRoute
   PrivacyRoute: typeof PrivacyRoute
+  RwandanMoviesRoute: typeof RwandanMoviesRoute
   SportsRoute: typeof SportsRoute
   TermsRoute: typeof TermsRoute
   WatchlistRoute: typeof WatchlistRoute
@@ -220,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ads': {
+      id: '/ads'
+      path: '/ads'
+      fullPath: '/ads'
+      preLoaderRoute: typeof AdsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bio': {
@@ -271,6 +304,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rwandan-movies': {
+      id: '/rwandan-movies'
+      path: '/rwandan-movies'
+      fullPath: '/rwandan-movies'
+      preLoaderRoute: typeof RwandanMoviesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sports': {
       id: '/sports'
       path: '/sports'
@@ -299,6 +339,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
+  AdsRoute: AdsRoute,
   BioRoute: BioRoute,
   CategoriesRoute: CategoriesRoute,
   ContactRoute: ContactRoute,
@@ -306,6 +347,7 @@ const rootRouteChildren: RootRouteChildren = {
   MoviesRoute: MoviesRoute,
   PremiumRoute: PremiumRoute,
   PrivacyRoute: PrivacyRoute,
+  RwandanMoviesRoute: RwandanMoviesRoute,
   SportsRoute: SportsRoute,
   TermsRoute: TermsRoute,
   WatchlistRoute: WatchlistRoute,

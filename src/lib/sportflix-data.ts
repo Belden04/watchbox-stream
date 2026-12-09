@@ -18,6 +18,7 @@ export type Movie = {
   downloads: number;
   is_translated: boolean;
   is_trending: boolean;
+  is_rwandan: boolean;
   video_url?: string | null;
   youtube_url?: string | null;
   part_label?: string | null;

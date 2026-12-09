@@ -13,7 +13,11 @@ export const Route = createFileRoute("/watchlist")({
   head: () => ({
     meta: [
       { title: "Watchlist — WatchBox7" },
-      { name: "description", content: "Your saved movies and highlights." },
+      { name: "description", content: "Your saved WatchBox7 movies and series." },
+      { property: "og:title", content: "Watchlist — WatchBox7" },
+      { property: "og:description", content: "Return to the movies and series you saved." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: WatchlistPage,

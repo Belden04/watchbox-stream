@@ -6,6 +6,10 @@ export const Route = createFileRoute("/terms")({
     meta: [
       { title: "Terms of Service | WatchBox7" },
       { name: "description", content: "The terms that govern your use of WatchBox7." },
+      { property: "og:title", content: "Terms of Service | WatchBox7" },
+      { property: "og:description", content: "Read the rules for using WatchBox7 and its movie library." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "index,follow" },
     ],
     links: [{ rel: "canonical", href: "https://watchbox-stream.lovable.app/terms" }],

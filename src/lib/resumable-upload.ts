@@ -7,6 +7,11 @@ import { supabase } from "@/integrations/supabase/client";
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 const ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 
+// The direct storage hostname avoids extra proxy hops for large movie files.
+const storageUrl = new URL(SUPABASE_URL);
+storageUrl.hostname = storageUrl.hostname.replace(".supabase.co", ".storage.supabase.co");
+const RESUMABLE_ENDPOINT = `${storageUrl.origin}/storage/v1/upload/resumable`;
+
 export async function resumableUpload(
   bucket: string,
   file: File,
@@ -18,7 +23,7 @@ export async function resumableUpload(
 
   await new Promise<void>((resolve, reject) => {
     const upload = new tus.Upload(file, {
-      endpoint: `${SUPABASE_URL}/storage/v1/upload/resumable`,
+      endpoint: RESUMABLE_ENDPOINT,
       retryDelays: [0, 1000, 3000, 5000, 10000],
       headers: {
         authorization: `Bearer ${token}`,

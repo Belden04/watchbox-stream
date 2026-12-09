@@ -8,6 +8,8 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "WatchBox7 is a premium streaming platform for movies and sports highlights, founded by Belden Right." },
       { property: "og:title", content: "About WatchBox7" },
       { property: "og:description", content: "Our mission, vision, and the story behind WatchBox7." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AboutPage,

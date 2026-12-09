@@ -23,6 +23,10 @@ export const Route = createFileRoute("/premium")({
     meta: [
       { title: "Premium — WatchBox7" },
       { name: "description", content: "Go Premium for ad-free 4K, exclusive originals, and faster downloads." },
+      { property: "og:title", content: "Premium — WatchBox7" },
+      { property: "og:description", content: "Explore WatchBox7 Premium features and plans." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PremiumPage,

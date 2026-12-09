@@ -113,7 +113,7 @@ function safeImageUrl(value: unknown): string {
 }
 
 export const autofillMovieDetails = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => z.object({ title: z.string().trim().min(2).max(160) }).parse(input))
+  .validator((input: unknown) => z.object({ title: z.string().trim().min(2).max(160) }).parse(input))
   .handler(async ({ data }) => {
     const params = new URLSearchParams({
       action: "query",

@@ -11,9 +11,12 @@ const db = supabase as any;
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "WatchBox7 | The home of translated & non-translated & all matches highlights" },
-      { name: "description", content: "Translated & non-translated movies and all matches highlights. Watch and download as a guest." },
-      { property: "og:title", content: "WatchBox7" },
+      { title: "WatchBox7 | Translated & Non-Translated Movies and Series" },
+      { name: "description", content: "Watch translated and non-translated movies, full series, and multi-part films on WatchBox7." },
+      { property: "og:title", content: "WatchBox7 | Movies and Series" },
+      { property: "og:description", content: "The home of translated and non-translated movies, full series, and multi-part films." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,

@@ -8,6 +8,10 @@ export const Route = createFileRoute("/contact")({
     meta: [
       { title: "Contact — WatchBox7" },
       { name: "description", content: "Get in touch with WatchBox7 via WhatsApp, Instagram, TikTok, Facebook, YouTube, Telegram, or email." },
+      { property: "og:title", content: "Contact — WatchBox7" },
+      { property: "og:description", content: "Contact WatchBox7 for movie requests, feedback, and partnerships." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ContactPage,

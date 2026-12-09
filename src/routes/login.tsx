@@ -10,6 +10,10 @@ export const Route = createFileRoute("/login")({
     meta: [
       { title: "Sign In — WatchBox7" },
       { name: "description", content: "Sign in or create an account on WatchBox7." },
+      { property: "og:title", content: "Sign In — WatchBox7" },
+      { property: "og:description", content: "Access your WatchBox7 account and watchlist." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: LoginPage,

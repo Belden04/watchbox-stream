@@ -15,7 +15,11 @@ export const Route = createFileRoute("/movies")({
   head: () => ({
     meta: [
       { title: "Movies — WatchBox7" },
-      { name: "description", content: "Browse translated (umusobanuwe) and non-translated movies." },
+      { name: "description", content: "Browse translated (umusobanuwe) and non-translated movies, series, and multi-part films." },
+      { property: "og:title", content: "Movies — WatchBox7" },
+      { property: "og:description", content: "Browse translated and non-translated movies, series, and multi-part films." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: MoviesPage,

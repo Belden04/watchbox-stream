@@ -9,8 +9,12 @@ const db = supabase as any;
 export const Route = createFileRoute("/sports")({
   head: () => ({
     meta: [
-      { title: "Sports Highlights — SPORTFLIX" },
-      { name: "description", content: "Watch and download highlights from all matches." },
+      { title: "Sports Highlights — WatchBox7" },
+      { name: "description", content: "Watch and download sports highlights on WatchBox7." },
+      { property: "og:title", content: "Sports Highlights — WatchBox7" },
+      { property: "og:description", content: "Watch and download sports highlights on WatchBox7." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SportsPage,

@@ -11,7 +11,17 @@ import { resumableUpload } from "@/lib/resumable-upload";
 import { captureVideoThumbnail } from "@/lib/video-thumbnail";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin — WatchBox7" }] }),
+  head: () => ({
+    meta: [
+      { title: "Admin Console — WatchBox7" },
+      { name: "description", content: "Manage WatchBox7 movie uploads, YouTube imports, series, parts, and comments." },
+      { property: "og:title", content: "Admin Console — WatchBox7" },
+      { property: "og:description", content: "Manage the WatchBox7 movie library." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex,nofollow" },
+    ],
+  }),
   component: AdminPage,
 });
 

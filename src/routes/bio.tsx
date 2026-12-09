@@ -13,6 +13,8 @@ export const Route = createFileRoute("/bio")({
       { name: "description", content: "About WatchBox7 — a premium streaming home for translated & non-translated movies and full series. Connect with us on Instagram, WhatsApp, Facebook and more." },
       { property: "og:title", content: "About WatchBox7" },
       { property: "og:description", content: "The premium home of translated & non-translated movies." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AboutPage,

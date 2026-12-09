@@ -7,6 +7,10 @@ export const Route = createFileRoute("/categories")({
     meta: [
       { title: "Categories — WatchBox7" },
       { name: "description", content: "Browse WatchBox7 by movie genre." },
+      { property: "og:title", content: "Movie Categories — WatchBox7" },
+      { property: "og:description", content: "Find your next movie by genre on WatchBox7." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CategoriesPage,

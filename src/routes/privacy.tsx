@@ -6,6 +6,10 @@ export const Route = createFileRoute("/privacy")({
     meta: [
       { title: "Privacy Policy | WatchBox7" },
       { name: "description", content: "How WatchBox7 collects, uses, and protects your information." },
+      { property: "og:title", content: "Privacy Policy | WatchBox7" },
+      { property: "og:description", content: "How WatchBox7 handles and protects your information." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "index,follow" },
     ],
     links: [{ rel: "canonical", href: "https://watchbox-stream.lovable.app/privacy" }],
